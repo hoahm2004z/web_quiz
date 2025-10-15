@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz - User</title>
+    <link rel="stylesheet" href="/frontend/assets/css/style.css">
+    <link rel="stylesheet" href="/frontend/assets/css/user.css">
+</head>
+<body>
+    <div class="quiz-container">
+        <!-- Quiz Header -->
+        <div class="quiz-header">
+            <div class="quiz-info">
+                <h2 id="topicName">Quiz</h2>
+                <p id="sessionCode">Mã phiên: ABC123</p>
+            </div>
+            
+            <div class="quiz-stats">
+                <div class="stat">
+                    <span class="label">Câu hỏi:</span>
+                    <span id="questionCounter">1/10</span>
+                </div>
+                <div class="stat">
+                    <span class="label">Điểm:</span>
+                    <span id="currentPoints">0</span>
+                </div>
+                <div class="stat timer">
+                    <span class="label">⏱️</span>
+                    <span id="timer">30</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Progress Bar -->
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar" style="width: 0%;"></div>
+        </div>
+        
+        <!-- Question Section -->
+        <div class="question-section" id="questionSection">
+            <div class="question-card">
+                <h3 class="question-text" id="questionText">Đang tải câu hỏi...</h3>
+                
+                <div class="audio-controls" id="audioControls" style="display: none;">
+                    <button class="btn btn-audio" id="playAudioBtn">
+                        🔊 Nghe câu hỏi
+                    </button>
+                    <audio id="questionAudio"></audio>
+                </div>
+                
+                <div class="answers-container" id="answersContainer">
+                    <!-- Câu trả lời sẽ được load động -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Waiting Screen -->
+        <div class="waiting-screen" id="waitingScreen" style="display: none;">
+            <div class="spinner"></div>
+            <h3>Đang chờ câu hỏi tiếp theo...</h3>
+        </div>
+        
+        <!-- Results Screen -->
+        <div class="results-screen" id="resultsScreen" style="display: none;">
+            <div class="results-card">
+                <div class="result-icon" id="resultIcon">🎉</div>
+                <h2 id="resultTitle">Quiz hoàn thành!</h2>
+                
+                <div class="final-stats">
+                    <div class="final-stat">
+                        <span class="value" id="finalPoints">0</span>
+                        <span class="label">Tổng điểm</span>
+                    </div>
+                    <div class="final-stat">
+                        <span class="value" id="correctAnswers">0</span>
+                        <span class="label">Câu đúng</span>
+                    </div>
+                    <div class="final-stat">
+                        <span class="value" id="finalAccuracy">0%</span>
+                        <span class="label">Độ chính xác</span>
+                    </div>
+                </div>
+                
+                <div class="result-actions">
+                    <a href="leaderboard.html" class="btn btn-primary">Xem bảng xếp hạng</a>
+                    <a href="home.html" class="btn btn-secondary">Về trang chủ</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/frontend/assets/js/utils/storage.js"></script>
+    <script src="/frontend/assets/js/utils/helpers.js"></script>
+    <script src="/frontend/assets/js/utils/api.js"></script>
+    <script src="/frontend/assets/js/user/quiz.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang chủ - User</title>
+    <link rel="stylesheet" href="/frontend/assets/css/style.css">
+    <link rel="stylesheet" href="/frontend/assets/css/user.css">
+</head>
+<body>
+    <div class="user-layout">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🎯 Quiz App</h1>
+                <div class="user-menu">
+                    <span id="userInfo">User</span>
+                    <button class="btn btn-secondary" id="logoutBtn">Đăng xuất</button>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Main -->
+        <main class="main-content">
+            <div class="welcome-section">
+                <h2>Chào mừng đến với Quiz App!</h2>
+                <p>Tham gia quiz để kiểm tra kiến thức và cạnh tranh với bạn bè</p>
+            </div>
+            
+            <div class="join-quiz-section">
+                <div class="join-card">
+                    <h3>🎮 Tham gia Quiz</h3>
+                    <p>Nhập mã phiên để tham gia quiz</p>
+                    
+                    <form id="joinQuizForm" class="join-form">
+                        <input 
+                            type="text" 
+                            id="sessionCode" 
+                            placeholder="Nhập mã phiên (VD: ABC123)" 
+                            maxlength="10"
+                            required
+                        >
+                        <button type="submit" class="btn btn-primary">
+                            Tham gia
+                        </button>
+                    </form>
+                    
+                    <div id="errorMessage" class="error-message" style="display: none;"></div>
+                </div>
+            </div>
+            
+            <div class="stats-section">
+                <h3>📊 Thống kê của bạn</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">🎮</div>
+                        <div class="stat-info">
+                            <h4 id="totalSessions">0</h4>
+                            <p>Phiên đã chơi</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-info">
+                            <h4 id="totalPoints">0</h4>
+                            <p>Tổng điểm</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-info">
+                            <h4 id="accuracy">0%</h4>
+                            <p>Độ chính xác</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">📈</div>
+                        <div class="stat-info">
+                            <h4 id="avgPoints">0</h4>
+                            <p>Điểm TB/phiên</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="quick-links">
+                <a href="leaderboard.html" class="link-card">
+                    <span class="icon">🏆</span>
+                    <div>
+                        <h4>Bảng xếp hạng</h4>
+                        <p>Xem thứ hạng của bạn</p>
+                    </div>
+                </a>
+            </div>
+        </main>
+    </div>
+    
+    <script src="/frontend/assets/js/utils/storage.js"></script>
+    <script src="/frontend/assets/js/utils/helpers.js"></script>
+    <script src="/frontend/assets/js/utils/api.js"></script>
+    <script src="/frontend/assets/js/user/home.js"></script>
+</body>
+</html>
+

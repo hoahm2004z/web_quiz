@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tạo câu hỏi - Admin</title>
+    <link rel="stylesheet" href="/frontend/assets/css/style.css">
+    <link rel="stylesheet" href="/frontend/assets/css/admin.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🎯 Quiz App</h2>
+                <p class="user-info" id="userInfo">Admin</p>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <span class="icon">📊</span>
+                    Dashboard
+                </a>
+                <a href="manage-topics.html" class="nav-item">
+                    <span class="icon">📚</span>
+                    Quản lý chủ đề
+                </a>
+                <a href="manage-questions.html" class="nav-item">
+                    <span class="icon">❓</span>
+                    Quản lý câu hỏi
+                </a>
+                <a href="create-question.html" class="nav-item active">
+                    <span class="icon">➕</span>
+                    Tạo câu hỏi
+                </a>
+                <a href="presentation.html" class="nav-item">
+                    <span class="icon">🎤</span>
+                    Thuyết trình
+                </a>
+                <a href="leaderboard.html" class="nav-item">
+                    <span class="icon">🏆</span>
+                    Bảng xếp hạng
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button class="btn btn-secondary btn-block" id="logoutBtn">Đăng xuất</button>
+            </div>
+        </aside>
+        
+        <!-- Main content -->
+        <main class="main-content">
+            <div class="content-header">
+                <h1>Tạo câu hỏi mới</h1>
+            </div>
+            
+            <div class="form-container">
+                <form id="questionForm">
+                    <div class="form-group">
+                        <label for="topic">Chủ đề *</label>
+                        <select id="topic" name="topic_id" required>
+                            <option value="">-- Chọn chủ đề --</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="questionText">Nội dung câu hỏi *</label>
+                        <textarea id="questionText" name="question_text" rows="4" required placeholder="Nhập nội dung câu hỏi..."></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="difficulty">Độ khó</label>
+                            <select id="difficulty" name="difficulty">
+                                <option value="easy">Dễ</option>
+                                <option value="medium" selected>Trung bình</option>
+                                <option value="hard">Khó</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="points">Điểm số</label>
+                            <input type="number" id="points" name="points" value="10" min="1" max="100">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="timeLimit">Thời gian (giây)</label>
+                            <input type="number" id="timeLimit" name="time_limit" value="30" min="5" max="300">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="generateAudio" name="generate_audio" checked>
+                            <label for="generateAudio">Tạo âm thanh tự động (Text-to-Speech)</label>
+                        </div>
+                    </div>
+                    
+                    <div class="answers-section">
+                        <h3>Câu trả lời</h3>
+                        <div id="answersContainer">
+                            <!-- Câu trả lời sẽ được thêm động -->
+                        </div>
+                        <button type="button" class="btn btn-secondary" id="addAnswerBtn">
+                            ➕ Thêm câu trả lời
+                        </button>
+                    </div>
+                    
+                    <div id="errorMessage" class="error-message" style="display: none;"></div>
+                    <div id="successMessage" class="success-message" style="display: none;"></div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="submitBtn">
+                            Tạo câu hỏi
+                        </button>
+                        <button type="reset" class="btn btn-secondary">
+                            Xóa form
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+    
+    <script src="/frontend/assets/js/utils/storage.js"></script>
+    <script src="/frontend/assets/js/utils/helpers.js"></script>
+    <script src="/frontend/assets/js/utils/api.js"></script>
+    <script src="/frontend/assets/js/admin/createQuestion.js"></script>
+</body>
+</html>
+

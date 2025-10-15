@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bảng xếp hạng - User</title>
+    <link rel="stylesheet" href="/frontend/assets/css/style.css">
+    <link rel="stylesheet" href="/frontend/assets/css/user.css">
+</head>
+<body>
+    <div class="user-layout">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🎯 Quiz App</h1>
+                <div class="user-menu">
+                    <a href="home.html" class="btn btn-secondary">Về trang chủ</a>
+                    <button class="btn btn-secondary" id="logoutBtn">Đăng xuất</button>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Main -->
+        <main class="main-content">
+            <div class="content-header">
+                <h2>🏆 Bảng xếp hạng</h2>
+            </div>
+            
+            <div class="leaderboard-tabs">
+                <button class="tab-btn active" data-tab="global">Toàn hệ thống</button>
+                <button class="tab-btn" data-tab="topic">Theo chủ đề</button>
+            </div>
+            
+            <!-- Global Leaderboard -->
+            <div class="tab-content active" id="globalTab">
+                <div class="leaderboard-container">
+                    <div class="leaderboard-header">
+                        <h3>Top người chơi</h3>
+                    </div>
+                    
+                    <div class="leaderboard-table" id="globalLeaderboard">
+                        <div class="loading">Đang tải...</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Topic Leaderboard -->
+            <div class="tab-content" id="topicTab">
+                <div class="topic-selector">
+                    <label for="topicSelect">Chọn chủ đề:</label>
+                    <select id="topicSelect">
+                        <option value="">-- Chọn chủ đề --</option>
+                    </select>
+                </div>
+                
+                <div class="leaderboard-container">
+                    <div class="leaderboard-table" id="topicLeaderboard">
+                        <p class="text-muted">Vui lòng chọn chủ đề</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="/frontend/assets/js/utils/storage.js"></script>
+    <script src="/frontend/assets/js/utils/helpers.js"></script>
+    <script src="/frontend/assets/js/utils/api.js"></script>
+    <script src="/frontend/assets/js/user/leaderboard.js"></script>
+</body>
+</html>
+

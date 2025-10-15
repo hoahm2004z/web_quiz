@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Admin</title>
+    <link rel="stylesheet" href="/frontend/assets/css/style.css">
+    <link rel="stylesheet" href="/frontend/assets/css/admin.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🎯 Quiz App</h2>
+                <p class="user-info" id="userInfo">Admin</p>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item active">
+                    <span class="icon">📊</span>
+                    Dashboard
+                </a>
+                <a href="manage-topics.html" class="nav-item">
+                    <span class="icon">📚</span>
+                    Quản lý chủ đề
+                </a>
+                <a href="manage-questions.html" class="nav-item">
+                    <span class="icon">❓</span>
+                    Quản lý câu hỏi
+                </a>
+                <a href="create-question.html" class="nav-item">
+                    <span class="icon">➕</span>
+                    Tạo câu hỏi
+                </a>
+                <a href="presentation.html" class="nav-item">
+                    <span class="icon">🎤</span>
+                    Thuyết trình
+                </a>
+                <a href="leaderboard.html" class="nav-item">
+                    <span class="icon">🏆</span>
+                    Bảng xếp hạng
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button class="btn btn-secondary btn-block" id="logoutBtn">Đăng xuất</button>
+            </div>
+        </aside>
+        
+        <!-- Main content -->
+        <main class="main-content">
+            <div class="content-header">
+                <h1>Dashboard</h1>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📚</div>
+                    <div class="stat-info">
+                        <h3 id="totalTopics">0</h3>
+                        <p>Tổng chủ đề</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">❓</div>
+                    <div class="stat-info">
+                        <h3 id="totalQuestions">0</h3>
+                        <p>Tổng câu hỏi</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">🎮</div>
+                    <div class="stat-info">
+                        <h3 id="totalSessions">0</h3>
+                        <p>Phiên quiz</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info">
+                        <h3 id="totalUsers">0</h3>
+                        <p>Người dùng</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-section">
+                <h2>Chủ đề gần đây</h2>
+                <div id="recentTopics" class="topics-list">
+                    <p class="loading">Đang tải...</p>
+                </div>
+            </div>
+            
+            <div class="content-section">
+                <h2>Hành động nhanh</h2>
+                <div class="quick-actions">
+                    <a href="create-question.html" class="action-card">
+                        <span class="icon">➕</span>
+                        <h3>Tạo câu hỏi mới</h3>
+                    </a>
+                    <a href="presentation.html" class="action-card">
+                        <span class="icon">🎤</span>
+                        <h3>Bắt đầu quiz</h3>
+                    </a>
+                    <a href="leaderboard.html" class="action-card">
+                        <span class="icon">🏆</span>
+                        <h3>Xem bảng xếp hạng</h3>
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="/frontend/assets/js/utils/storage.js"></script>
+    <script src="/frontend/assets/js/utils/helpers.js"></script>
+    <script src="/frontend/assets/js/utils/api.js"></script>
+    <script src="/frontend/assets/js/admin/dashboard.js"></script>
+</body>
+</html>
+

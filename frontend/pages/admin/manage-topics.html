@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý chủ đề - Admin</title>
+    <link rel="stylesheet" href="/frontend/assets/css/style.css">
+    <link rel="stylesheet" href="/frontend/assets/css/admin.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🎯 Quiz App</h2>
+                <p class="user-info" id="userInfo">Admin</p>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <span class="icon">📊</span>
+                    Dashboard
+                </a>
+                <a href="manage-topics.html" class="nav-item active">
+                    <span class="icon">📚</span>
+                    Quản lý chủ đề
+                </a>
+                <a href="manage-questions.html" class="nav-item">
+                    <span class="icon">❓</span>
+                    Quản lý câu hỏi
+                </a>
+                <a href="create-question.html" class="nav-item">
+                    <span class="icon">➕</span>
+                    Tạo câu hỏi
+                </a>
+                <a href="presentation.html" class="nav-item">
+                    <span class="icon">🎤</span>
+                    Thuyết trình
+                </a>
+                <a href="leaderboard.html" class="nav-item">
+                    <span class="icon">🏆</span>
+                    Bảng xếp hạng
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button class="btn btn-secondary btn-block" id="logoutBtn">Đăng xuất</button>
+            </div>
+        </aside>
+        
+        <!-- Main content -->
+        <main class="main-content">
+            <div class="content-header">
+                <h1>Quản lý chủ đề</h1>
+                <button class="btn btn-primary" id="createTopicBtn">
+                    ➕ Tạo chủ đề mới
+                </button>
+            </div>
+            
+            <div class="content-section">
+                <div id="topicsList" class="topics-grid">
+                    <p class="loading">Đang tải...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Modal tạo/sửa chủ đề -->
+    <div id="topicModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Tạo chủ đề mới</h2>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            
+            <form id="topicForm">
+                <div class="form-group">
+                    <label for="topicName">Tên chủ đề *</label>
+                    <input type="text" id="topicName" name="name" required placeholder="Ví dụ: Toán học, Lịch sử...">
+                </div>
+                
+                <div class="form-group">
+                    <label for="topicDescription">Mô tả</label>
+                    <textarea id="topicDescription" name="description" rows="4" placeholder="Mô tả về chủ đề này..."></textarea>
+                </div>
+                
+                <div id="modalError" class="error-message" style="display: none;"></div>
+                <div id="modalSuccess" class="success-message" style="display: none;"></div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="submitBtn">Tạo chủ đề</button>
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">Hủy</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="/frontend/assets/js/utils/storage.js"></script>
+    <script src="/frontend/assets/js/utils/helpers.js"></script>
+    <script src="/frontend/assets/js/utils/api.js"></script>
+    <script src="/frontend/assets/js/admin/manageTopics.js"></script>
+</body>
+</html>
+
