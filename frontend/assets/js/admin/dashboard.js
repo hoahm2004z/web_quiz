@@ -69,7 +69,7 @@ function displayRecentTopics(topics) {
                 <p>${Helpers.escapeHtml(topic.description || 'Không có mô tả')}</p>
             </div>
             <div class="topic-actions">
-                <a href="manage-questions.html?topic=${topic.id}" class="btn btn-primary">
+                <a href="/frontend/pages/admin/manage-questions.html?topic=${topic.id}" class="btn btn-primary">
                     Xem câu hỏi
                 </a>
             </div>

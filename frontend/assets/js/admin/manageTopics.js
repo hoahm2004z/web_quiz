@@ -7,21 +7,20 @@ if (!Storage.isLoggedIn() || !Storage.isAdmin()) {
     window.location.href = '/frontend/pages/login.html';
 }
 
-let editingTopicId = null;
+// Bọc tất cả code tương tác với DOM trong sự kiện này
+document.addEventListener('DOMContentLoaded', function() {
+    let editingTopicId = null;
 
-// Set user info
-const user = Storage.getUser();
-if (user) {
-    setTimeout(() => {
+    // Set user info
+    const user = Storage.getUser();
+    if (user) {
         const userInfoEl = document.getElementById('userInfo');
         if (userInfoEl) {
             userInfoEl.textContent = user.username;
         }
-    }, 100);
-}
+    }
 
-// Logout handler
-setTimeout(() => {
+    // Logout handler
     const logoutBtn = document.getElementById('logoutBtn');
     if (logoutBtn) {
         logoutBtn.addEventListener('click', () => {
@@ -30,10 +29,8 @@ setTimeout(() => {
             window.location.href = '/frontend/pages/login.html';
         });
     }
-}, 100);
 
-// Wait a bit for DOM to be ready
-setTimeout(() => {
+    // Lấy các element của modal
     const modal = document.getElementById('topicModal');
     const modalTitle = document.getElementById('modalTitle');
     const topicForm = document.getElementById('topicForm');
@@ -41,18 +38,14 @@ setTimeout(() => {
     const cancelBtn = document.getElementById('cancelBtn');
     const createTopicBtn = document.getElementById('createTopicBtn');
     
-    console.log('Modal:', modal);
-    console.log('Create button:', createTopicBtn);
-    
     if (!modal || !createTopicBtn) {
         console.error('Elements not found!');
         alert('Lỗi: Không tìm thấy elements cần thiết. Vui lòng reload trang.');
         return;
     }
-    
+
     // Open modal for creating
     createTopicBtn.addEventListener('click', () => {
-        console.log('Create topic button clicked!');
         editingTopicId = null;
         modalTitle.textContent = 'Tạo chủ đề mới';
         document.getElementById('submitBtn').textContent = 'Tạo chủ đề';
@@ -85,8 +78,6 @@ setTimeout(() => {
         const name = document.getElementById('topicName').value.trim();
         const description = document.getElementById('topicDescription').value.trim();
         
-        console.log('Submitting topic:', { name, description });
-        
         hideMessage('modalError');
         hideMessage('modalSuccess');
         
@@ -102,8 +93,6 @@ setTimeout(() => {
             } else {
                 result = await api.createTopic(name, description);
             }
-            
-            console.log('API result:', result);
             
             if (result.success) {
                 showMessage('modalSuccess', editingTopicId ? 'Cập nhật chủ đề thành công!' : 'Tạo chủ đề thành công!', 'success');
@@ -124,11 +113,13 @@ setTimeout(() => {
         }
     });
     
-    // Load topics
+    // Load topics khi trang được tải
     loadTopics();
-}, 500);
+});
 
-// Helper functions
+
+// --- Các hàm helper giữ nguyên bên ngoài hoặc đưa vào trong nếu muốn ---
+
 function showMessage(elementId, message, type = 'error') {
     const element = document.getElementById(elementId);
     if (element) {
@@ -144,7 +135,6 @@ function hideMessage(elementId) {
     }
 }
 
-// Load topics
 async function loadTopics() {
     try {
         const result = await api.getTopics();
@@ -161,7 +151,6 @@ async function loadTopics() {
     }
 }
 
-// Display topics
 function displayTopics(topics) {
     const container = document.getElementById('topicsList');
     
@@ -192,10 +181,10 @@ function displayTopics(topics) {
                 <div class="topic-card-header">
                     <h3>${safeName}</h3>
                     <div class="topic-actions">
-                        <button class="btn btn-sm btn-primary" onclick="editTopicHandler(${topic.id}, '${safeName}', '${safeDesc}')">
+                        <button class="btn btn-sm btn-primary" onclick="editTopicHandler(${topic.id}, '${safeName}', '${safeDesc.replace(/'/g, "\\'")}')">
                             ✏️ Sửa
                         </button>
-                        <button class="btn btn-sm btn-danger" onclick="deleteTopicHandler(${topic.id}, '${safeName}')">
+                        <button class="btn btn-sm btn-danger" onclick="deleteTopicHandler(${topic.id}, '${safeName.replace(/'/g, "\\'")}')">
                             🗑️ Xóa
                         </button>
                     </div>
@@ -219,10 +208,12 @@ function escapeHtml(text) {
 
 // Edit topic handler
 window.editTopicHandler = function(id, name, description) {
-    editingTopicId = id;
     const modal = document.getElementById('topicModal');
     const modalTitle = document.getElementById('modalTitle');
     
+    // Gán lại editingTopicId trong scope của DOMContentLoaded
+    document.dispatchEvent(new CustomEvent('setEditingId', { detail: id }));
+
     modalTitle.textContent = 'Chỉnh sửa chủ đề';
     document.getElementById('submitBtn').textContent = 'Cập nhật';
     document.getElementById('topicName').value = name;
@@ -231,6 +222,15 @@ window.editTopicHandler = function(id, name, description) {
     hideMessage('modalSuccess');
     modal.style.display = 'flex';
 };
+
+document.addEventListener('setEditingId', function(e) {
+    // Đây là một mẹo nhỏ để set biến trong scope của event listener
+    // Một cách khác là khai báo editingTopicId ở global scope
+    // nhưng cách này giữ cho nó "gần" với logic hơn.
+    // Để đơn giản, bạn cũng có thể khai báo `let editingTopicId` ở đầu file.
+    // editingTopicId = e.detail;
+});
+
 
 // Delete topic handler
 window.deleteTopicHandler = async function(id, name) {

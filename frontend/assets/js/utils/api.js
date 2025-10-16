@@ -139,6 +139,10 @@ class API {
     // QUESTIONS ENDPOINTS
     // ============================================
     
+    async getAllQuestions() {
+        return await this.request('/questions');
+    }
+    
     async getQuestionsByTopic(topicId) {
         return await this.request(`/questions/topic/${topicId}`);
     }

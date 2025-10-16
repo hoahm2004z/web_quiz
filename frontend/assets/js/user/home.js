@@ -67,7 +67,7 @@ if (joinQuizForm) {
                 Storage.saveCurrentSession(result.session);
                 
                 // Redirect to quiz page
-                window.location.href = `quiz.html?session=${result.session.id}`;
+                window.location.href = `/frontend/pages/user/quiz.html?session=${result.session.id}`;
             }
         } catch (error) {
             Helpers.showError('errorMessage', error.message);
