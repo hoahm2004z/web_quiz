@@ -146,6 +146,18 @@ class Helpers {
     }
     
     /**
+     * Escape string for use in JavaScript, e.g. in an onclick attribute
+     */
+    static escapeJsString(str) {
+        if (!str) return '';
+        return str.replace(/\\/g, '\\\\')
+                  .replace(/'/g, '\\\'')
+                  .replace(/"/g, '\\"')
+                  .replace(/\n/g, '\\n')
+                  .replace(/\r/g, '\\r');
+    }
+    
+    /**
      * Show/hide loading spinner
      */
     static showLoading(elementId) {

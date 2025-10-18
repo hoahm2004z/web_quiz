@@ -38,16 +38,20 @@ class TTSService {
     }
     
     /**
-     * Tạo âm thanh cho câu hỏi
+     * [DEPRECATED] Tạo âm thanh cho câu hỏi
+     * Hàm này sẽ được giữ lại để tương thích ngược nếu cần, nhưng nên sử dụng generateAudio(text, 'question')
      */
     async generateQuestionAudio(questionText) {
+        logger.warning('Deprecated function called: generateQuestionAudio. Use generateAudio(text, type) instead.');
         return await this.generateAudio(questionText, 'question');
     }
     
     /**
-     * Tạo âm thanh cho câu trả lời
+     * [DEPRECATED] Tạo âm thanh cho câu trả lời
+     * Hàm này sẽ được giữ lại để tương thích ngược nếu cần, nhưng nên sử dụng generateAudio(text, 'answer')
      */
     async generateAnswerAudio(answerText) {
+        logger.warning('Deprecated function called: generateAnswerAudio. Use generateAudio(text, type) instead.');
         return await this.generateAudio(answerText, 'answer');
     }
     

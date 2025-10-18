@@ -1,0 +1,212 @@
+/* presenter.css */
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.presenter-container {
+    height: 100vh;
+    width: 100vw;
+    background: #ffffff; /* Thay đổi thành màu trắng */
+    color: #333; /* Đổi màu chữ mặc định để dễ đọc trên nền trắng */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.screen {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    box-sizing: border-box;
+}
+
+/* --- Specific Screens --- */
+
+/* Lobby Screen */
+#lobbyScreen h2 {
+    font-size: 3em;
+    margin-bottom: 20px;
+}
+.session-code-container {
+    text-align: center;
+    margin: 20px 0;
+}
+.session-code {
+    background-color: rgba(255, 255, 255, 0.2);
+    border: 2px dashed #fff;
+    padding: 15px 30px;
+    font-size: 3.5em;
+    font-weight: bold;
+    letter-spacing: 5px;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+.player-list-container {
+    margin-top: 30px;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    border-radius: 8px;
+    min-width: 300px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+#playerList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: center;
+}
+#playerList li {
+    padding: 5px 0;
+    font-size: 1.2em;
+}
+
+/* Question & Reveal Screen - Recreating your image style */
+.presenter-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 40px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    box-sizing: border-box;
+}
+.question-number, .timer {
+    font-size: 1.5em;
+    font-weight: bold;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 10px 20px;
+    border-radius: 8px;
+}
+
+.question-display-area {
+    width: 90%;
+    margin-bottom: 20px;
+}
+.question-box {
+    background-color: #c00000; /* Dark Red */
+    color: white; /* Đảm bảo chữ màu trắng */
+    border: 5px solid #0000ff; /* Blue */
+    border-radius: 20px;
+    padding: 30px;
+    font-size: 2.5em;
+    text-align: center;
+    font-weight: bold;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    position: relative;
+    padding: 30px 80px 30px 30px; /* Thêm padding bên phải cho nút audio */
+}
+
+.answers-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    width: 80%;
+}
+.answer-box {
+    background-color: #6a0dad; /* Purple */
+    color: white; /* Thêm dòng này */
+    border: 5px solid #ffff00; /* Yellow */
+    border-radius: 15px;
+    padding: 20px;
+    font-size: 2em;
+    text-align: center;
+    cursor: default;
+    transition: transform 0.2s;
+    position: relative;
+    padding-right: 60px; /* Thêm padding bên phải cho nút audio */
+}
+
+/* Styles for Answer Reveal */
+#revealScreen .answer-box.correct {
+    background-color: #28a745; /* Green */
+    border-color: #fff;
+    transform: scale(1.05);
+}
+#revealScreen .answer-box.incorrect {
+    opacity: 0.5;
+    background-color: #333;
+}
+
+.explanation-box {
+    background-color: #4b6145; /* Dark Green */
+    color: white; /* Đảm bảo chữ màu trắng */
+    border: 5px solid #0000ff; /* Blue */
+    border-radius: 20px;
+    padding: 20px;
+    font-size: 1.5em;
+    text-align: center;
+    width: 80%;
+    margin-top: 20px;
+    position: relative;
+    padding: 30px 80px 30px 30px; /* Thêm padding bên phải cho nút audio */
+}
+.explanation-box h3 {
+    margin: 0 0 10px 0;
+    color: #ffff00; /* Yellow */
+}
+
+
+/* Admin Controls */
+.admin-controls {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    padding: 10px;
+    border-radius: 10px;
+    display: flex;
+    gap: 10px;
+    z-index: 1000;
+}
+
+.audio-btn {
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    font-size: 2.5rem; /* Kích thước icon loa */
+    cursor: pointer;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    transition: transform 0.2s;
+}
+
+.audio-btn:hover {
+    transform: translateY(-50%) scale(1.1);
+}
+
+.audio-btn.playing {
+    color: #ffd700; /* Màu vàng khi đang phát */
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: translateY(-50%) scale(1);
+    }
+    50% {
+        transform: translateY(-50%) scale(1.15);
+    }
+    100% {
+        transform: translateY(-50%) scale(1);
+    }
+}
+
+.hidden {
+    display: none !important;
+}

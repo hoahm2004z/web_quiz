@@ -1,0 +1,7 @@
+{
+  "migrationsTable": "pgmigrations",
+  "dir": "database/migrations",
+  "direction": "up",
+  "log": "info",
+  "checkOrder": true
+}

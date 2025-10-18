@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bảng xếp hạng - Admin</title>
+    <link rel="stylesheet" href="/frontend/assets/css/style.css">
+    <link rel="stylesheet" href="/frontend/assets/css/admin.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🎯 Quiz App</h2>
+                <p class="user-info" id="userInfo">Admin</p>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="/frontend/pages/admin/dashboard.html" class="nav-item">
+                    <span class="icon">📊</span>
+                    Dashboard
+                </a>
+                <a href="/frontend/pages/admin/manage-topics.html" class="nav-item">
+                    <span class="icon">📚</span>
+                    Quản lý chủ đề
+                </a>
+                <a href="/frontend/pages/admin/manage-questions.html" class="nav-item">
+                    <span class="icon">❓</span>
+                    Quản lý câu hỏi
+                </a>
+                <a href="/frontend/pages/admin/create-question.html" class="nav-item">
+                    <span class="icon">➕</span>
+                    Tạo câu hỏi
+                </a>
+                <a href="/frontend/pages/admin/presentation.html" class="nav-item">
+                    <span class="icon">🎤</span>
+                    Thuyết trình
+                </a>
+                <a href="/frontend/pages/admin/leaderboard.html" class="nav-item active">
+                    <span class="icon">🏆</span>
+                    Bảng xếp hạng
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button class="btn btn-secondary btn-block" id="logoutBtn">Đăng xuất</button>
+            </div>
+        </aside>
+        
+        <!-- Main content -->
+        <main class="main-content">
+            <div class="content-header">
+                <h1>Bảng xếp hạng</h1>
+            </div>
+            
+            <div class="content-section">
+                <div class="empty-state">
+                    <h3>Tính năng đang phát triển 🏗️</h3>
+                    <p>Chức năng xem bảng xếp hạng tổng hợp sẽ sớm được ra mắt. Vui lòng quay lại sau!</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/frontend/assets/js/utils/storage.js"></script>
+    <script>
+        // Basic auth check and user info display
+        if (!Storage.isLoggedIn() || !Storage.isAdmin()) {
+            window.location.href = '/frontend/pages/login.html';
+        }
+        const user = Storage.getUser();
+        if (user) {
+            document.getElementById('userInfo').textContent = user.username;
+        }
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            Storage.clear();
+            window.location.href = '/frontend/pages/login.html';
+        });
+    </script>
+</body>
+</html>

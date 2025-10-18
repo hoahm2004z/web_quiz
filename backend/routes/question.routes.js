@@ -17,5 +17,8 @@ router.post('/', authMiddleware, roleMiddleware(['admin']), validateQuestion, qu
 router.put('/:id', authMiddleware, roleMiddleware(['admin']), questionController.updateQuestion);
 router.delete('/:id', authMiddleware, roleMiddleware(['admin']), questionController.deleteQuestion);
 
+// Route để tạo hàng loạt câu hỏi
+router.post('/bulk', authMiddleware, roleMiddleware(['admin']), questionController.createBulkQuestions);
+
 module.exports = router;
 

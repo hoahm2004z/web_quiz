@@ -297,9 +297,30 @@ const getQuizSession = async (req, res, next) => {
             });
         }
         
+        const session = result.rows[0];
+
+        // Lấy tất cả câu hỏi thuộc chủ đề của session này
+        const questionsResult = await query(`
+            SELECT 
+                q.*,
+                json_agg(
+                    json_build_object(
+                        'id', a.id,
+                        'answer_text', a.answer_text,
+                        'is_correct', a.is_correct,
+                        'answer_audio_url', a.answer_audio_url
+                    ) ORDER BY a.id
+                ) FILTER (WHERE a.id IS NOT NULL) as answers
+            FROM questions q
+            LEFT JOIN answers a ON a.question_id = q.id
+            WHERE q.topic_id = $1
+            GROUP BY q.id
+        `, [session.topic_id]);
+
         res.json({
             success: true,
-            session: result.rows[0]
+            session: session,
+            questions: questionsResult.rows
         });
     } catch (error) {
         logger.error('Get quiz session error:', error);

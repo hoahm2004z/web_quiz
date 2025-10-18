@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thuyết trình - Admin</title>
+    <link rel="stylesheet" href="/frontend/assets/css/style.css">
+    <link rel="stylesheet" href="/frontend/assets/css/admin.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🎯 Quiz App</h2>
+                <p class="user-info" id="userInfo">Admin</p>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="/frontend/pages/admin/dashboard.html" class="nav-item">
+                    <span class="icon">📊</span>
+                    Dashboard
+                </a>
+                <a href="/frontend/pages/admin/manage-topics.html" class="nav-item">
+                    <span class="icon">📚</span>
+                    Quản lý chủ đề
+                </a>
+                <a href="/frontend/pages/admin/manage-questions.html" class="nav-item">
+                    <span class="icon">❓</span>
+                    Quản lý câu hỏi
+                </a>
+                <a href="/frontend/pages/admin/create-question.html" class="nav-item">
+                    <span class="icon">➕</span>
+                    Tạo câu hỏi
+                </a>
+                <a href="/frontend/pages/admin/presentation.html" class="nav-item active">
+                    <span class="icon">🎤</span>
+                    Thuyết trình
+                </a>
+                <a href="/frontend/pages/admin/leaderboard.html" class="nav-item">
+                    <span class="icon">🏆</span>
+                    Bảng xếp hạng
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button class="btn btn-secondary btn-block" id="logoutBtn">Đăng xuất</button>
+            </div>
+        </aside>
+        
+        <!-- Main content -->
+        <main class="main-content">
+            <div class="content-header">
+                <h1>Bắt đầu phiên thuyết trình</h1>
+            </div>
+            
+            <div class="form-container" style="max-width: 600px; margin: 20px auto;">
+                <div class="form-group">
+                    <label for="topicSelect">1. Chọn chủ đề để thuyết trình *</label>
+                    <select id="topicSelect" required>
+                        <option value="">-- Đang tải chủ đề --</option>
+                    </select>
+                </div>
+
+                <div id="sessionInfo" style="display: none; text-align: center; margin: 20px 0;">
+                    <h3>Mã phiên:</h3>
+                    <p id="sessionCode" class="session-code-display">ABC123</p>
+                    <p>Cung cấp mã này cho người tham gia.</p>
+                </div>
+
+                <div id="errorMessage" class="error-message" style="display: none;"></div>
+
+                <div class="form-actions">
+                    <button class="btn btn-primary btn-block" id="startSessionBtn">
+                        🚀 Bắt đầu & Lấy mã phiên
+                    </button>
+                    <a href="#" id="presenterLink" target="_blank" class="btn btn-success btn-block" style="display: none;">
+                        Mở màn hình trình chiếu  fullscreen
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/frontend/assets/js/utils/storage.js"></script>
+    <script src="/frontend/assets/js/utils/helpers.js"></script>
+    <script src="/frontend/assets/js/utils/api.js"></script>
+    <script src="/frontend/assets/js/admin/presentation.js"></script>
+</body>
+</html>

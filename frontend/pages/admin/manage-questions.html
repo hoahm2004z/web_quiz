@@ -33,11 +33,11 @@
                     <span class="icon">➕</span>
                     Tạo câu hỏi
                 </a>
-                <a href="#" class="nav-item">
+                <a href="/frontend/pages/admin/presentation.html" class="nav-item">
                     <span class="icon">🎤</span>
                     Thuyết trình
                 </a>
-                <a href="#" class="nav-item">
+                <a href="/frontend/pages/admin/leaderboard.html" class="nav-item">
                     <span class="icon">🏆</span>
                     Bảng xếp hạng
                 </a>
@@ -52,9 +52,12 @@
         <main class="main-content">
             <div class="content-header">
                 <h1>Quản lý câu hỏi</h1>
-                <a href="/frontend/pages/admin/create-question.html" class="btn btn-primary">
-                    ➕ Tạo câu hỏi mới
-                </a>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" id="bulkImportBtn">📤 Import hàng loạt</button>
+                    <a href="/frontend/pages/admin/create-question.html" class="btn btn-primary">
+                        ➕ Tạo câu hỏi mới
+                    </a>
+                </div>
             </div>
             
             <div class="content-section">
@@ -72,6 +75,48 @@
                 </div>
             </div>
         </main>
+    </div>
+
+    <!-- Modal Xem Chi Tiết -->
+    <div id="detailsModal" class="modal" style="display: none;">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h2 id="modalTitle">Chi tiết câu hỏi</h2>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Nội dung chi tiết sẽ được chèn vào đây -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Import Hàng Loạt -->
+    <div id="importModal" class="modal" style="display: none;">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h2>Import câu hỏi hàng loạt</h2>
+                <button class="modal-close" id="closeImportModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Chọn một chủ đề, sau đó dán nội dung JSON vào ô bên dưới.</p>
+                <div class="form-group">
+                    <label for="importTopicFilter">Chủ đề để import vào *</label>
+                    <select id="importTopicFilter" required>
+                        <!-- Options will be populated by JS -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="jsonInput">Nội dung JSON *</label>
+                    <textarea id="jsonInput" rows="15" placeholder='{"questions": [ ... ]}'></textarea>
+                </div>
+                <div id="importError" class="error-message" style="display: none;"></div>
+                <div id="importSuccess" class="success-message" style="display: none;"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="confirmImportBtn">Xác nhận Import</button>
+                <button class="btn btn-secondary" id="cancelImportBtn">Hủy</button>
+            </div>
+        </div>
     </div>
     
     <script src="/frontend/assets/js/utils/storage.js"></script>

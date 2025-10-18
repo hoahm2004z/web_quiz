@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trình chiếu Quiz</title>
+    <link rel="stylesheet" href="/frontend/assets/css/style.css">
+    <link rel="stylesheet" href="/frontend/assets/css/presenter.css">
+</head>
+<body>
+    <div class="presenter-container" id="presenterContainer">
+        
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="screen">
+            <div class="spinner"></div>
+            <p>Đang tải phiên quiz...</p>
+        </div>
+
+        <!-- Lobby Screen -->
+        <div id="lobby-screen" class="screen hidden">
+            <h2>Phòng chờ Quiz</h2>
+            <p>Chủ đề: <strong id="lobbyTopicName">...</strong></p>
+            <div class="session-code-container">
+                <p>Mã tham gia:</p>
+                <div id="lobbySessionCode" class="session-code">...</div>
+            </div>
+            <div class="player-list-container">
+                <h3>Người chơi đã tham gia (<span id="playerCount">0</span>):</h3>
+                <ul id="playerList">
+                    <!-- Player names will be added here -->
+                </ul>
+            </div>
+            <button id="start-quiz-btn" class="btn btn-primary btn-large">Bắt đầu Quiz!</button>
+        </div>
+
+        <!-- Question Screen -->
+        <div id="question-screen" class="screen hidden">
+            <div class="header">
+                <span id="question-timer">00:30</span>
+                <h2 id="question-topic-name">Chủ đề: ...</h2>
+                <span id="question-counter">Câu 1/10</span>
+            </div>
+            <div class="question-container">
+                <div id="question-box" class="question-box">
+                    <span id="question-text">...</span>
+                    <button id="question-audio-btn" class="audio-btn hidden" data-type="question">🔊</button>
+                </div>
+            </div>
+            <div id="answers-grid" class="answers-grid">
+                <!-- Answer boxes will be generated here -->
+            </div>
+        </div>
+
+        <!-- Answer Reveal Screen -->
+        <div id="reveal-screen" class="screen hidden">
+             <div class="header">
+                <h2 id="reveal-topic-name">Chủ đề: ...</h2>
+                <span id="reveal-question-counter">Câu 1/10</span>
+            </div>
+            <div class="question-container">
+                <div id="reveal-question-box" class="question-box">
+                     <span id="reveal-question-text">...</span>
+                     <button id="reveal-question-audio-btn" class="audio-btn hidden" data-type="question">🔊</button>
+                </div>
+            </div>
+            <div id="reveal-answers-grid" class="answers-grid">
+                <!-- Answer boxes with correct/incorrect status will be shown here -->
+            </div>
+             <div id="explanation-container" class="explanation-container hidden">
+                <div id="explanation-box" class="explanation-box">
+                    <span id="explanation-text"></span>
+                    <button id="explanation-audio-btn" class="audio-btn hidden" data-type="explanation">🔊</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Leaderboard Screen -->
+        <div id="leaderboard-screen" class="screen hidden">
+            <h2>Bảng xếp hạng</h2>
+            <div id="leaderboardContainer">
+                <!-- Leaderboard will be generated here -->
+            </div>
+        </div>
+        
+        <!-- End Screen -->
+        <div id="end-screen" class="screen hidden">
+            <h2>Quiz đã kết thúc!</h2>
+            <p>Cảm ơn đã tham gia.</p>
+            <a href="/frontend/pages/admin/presentation.html" class="btn btn-secondary">Quay lại trang cài đặt</a>
+        </div>
+    </div>
+
+    <!-- Admin Controls -->
+    <div class="admin-controls" id="admin-controls">
+        <button id="next-btn" class="btn btn-primary">Tiếp theo</button>
+        <button id="show-leaderboard-btn" class="btn btn-secondary">Hiện bảng xếp hạng</button>
+        <button id="end-quiz-btn" class="btn btn-danger">Kết thúc Quiz</button>
+    </div>
+
+    <script src="/frontend/assets/js/utils/storage.js"></script>
+    <script src="/frontend/assets/js/utils/helpers.js"></script>
+    <script src="/frontend/assets/js/utils/api.js"></script>
+    <!-- Placeholder for WebSocket/Socket.io client if we add real-time features -->
+    <script src="/frontend/assets/js/admin/quizPresenter.js"></script>
+</body>
+</html>
+

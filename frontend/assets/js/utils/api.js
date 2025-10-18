@@ -4,7 +4,16 @@
 
 class API {
     constructor() {
-        this.baseURL = 'http://localhost:3000/api';
+        // Determine backend base URL dynamically for deployment
+        let backendBase = 'http://localhost:3000';
+        try {
+            // Allow override via global variable when hosting frontend on a different domain
+            // Example: set window.__BACKEND_BASE_URL__ = 'https://quiz.yourdomain.com' in a config script
+            if (typeof window !== 'undefined') {
+                backendBase = (window.__BACKEND_BASE_URL__ || window.location.origin || backendBase);
+            }
+        } catch (e) {}
+        this.baseURL = `${backendBase}/api`;
         this.token = localStorage.getItem('token');
     }
     
@@ -161,6 +170,10 @@ class API {
     
     async deleteQuestion(id) {
         return await this.request(`/questions/${id}`, 'DELETE');
+    }
+
+    async createBulkQuestions(topic_id, questions, generate_audio = true) {
+        return await this.request('/questions/bulk', 'POST', { topic_id, questions, generate_audio });
     }
     
     // ============================================
