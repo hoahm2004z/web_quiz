@@ -1,0 +1,16 @@
+.git
+.gitignore
+*.md
+.DS_Store
+.env
+.env.local
+node_modules
+__pycache__
+*.pyc
+venv
+env
+backend/uploads/*
+backend/node_modules
+python-tts/__pycache__
+python-tts/venv
+
